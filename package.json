@@ -1,0 +1,27 @@
+{
+  "name": "formwright",
+  "productName": "FormWright",
+  "version": "1.0.0",
+  "description": "Turn Word and PDF forms into forms that are easy to fill in.",
+  "main": "main.js",
+  "author": { "name": "FormWright", "email": "formwright@example.com" },
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.formwright.app",
+    "productName": "FormWright",
+    "files": ["main.js", "index.html", "icon-512.png"],
+    "icon": "icon-512.png",
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "linux": { "target": ["AppImage"], "category": "Office" }
+  }
+}

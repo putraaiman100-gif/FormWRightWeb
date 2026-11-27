@@ -1,0 +1,14 @@
+{
+  "name": "FormWright",
+  "short_name": "FormWright",
+  "description": "Turn Word and PDF forms into forms that are easy to fill in.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7c0030",
+  "theme_color": "#7c0030",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
