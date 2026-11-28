@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7c0030">
 <title>FormWright</title>
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -402,6 +402,468 @@ h1,h2,h3,.h2,.h3{font-weight:600;letter-spacing:0}
 .pg .tl{position:absolute;margin:0;white-space:nowrap;line-height:1.2;transform-origin:0 0;z-index:1}
 .pg .tl.sig{display:flex;align-items:flex-end;justify-content:center;white-space:normal}
 .pg .tl .fld{min-width:0}
+
+/* ---- engaging workspace polish ---- */
+body.welcome{background:
+  radial-gradient(circle at 82% 14%,rgba(124,0,48,.08),transparent 24rem),
+  radial-gradient(circle at 8% 88%,rgba(124,0,48,.05),transparent 22rem),
+  var(--bg)}
+body.welcome .top{background:rgba(255,255,255,.82);backdrop-filter:blur(12px)}
+:root[data-theme="dark"] body.welcome .top{background:rgba(30,16,22,.88)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.welcome .top{background:rgba(30,16,22,.88)}}
+body.welcome .brand{color:#7c0030}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.welcome .brand{color:#f3b8cb}}
+:root[data-theme="dark"] body.welcome .brand{color:#f3b8cb}
+.welcome-view{position:relative;animation:welcome-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes welcome-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.whero{box-shadow:0 18px 50px rgba(92,0,34,.16)}
+.whero::after{content:"";position:absolute;right:clamp(24px,7vw,78px);bottom:42px;width:74px;height:74px;border:1px solid rgba(255,255,255,.28);border-left:0;border-bottom:0;transform:rotate(45deg);opacity:.7}
+.welcome-view h1{text-shadow:0 2px 18px rgba(40,0,15,.12)}
+.welcome-view .wmark{animation:mark-rise .7s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mark-rise{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.welcome-view .wchoices{padding:0 clamp(20px,5vw,56px);box-shadow:0 18px 50px rgba(45,20,28,.10)}
+.welcome-view .wcard{position:relative;min-height:230px;padding-top:30px;padding-bottom:30px;overflow:hidden}
+.welcome-view .wcard::after{content:"\2197";position:absolute;right:28px;bottom:24px;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);color:var(--accent);font-size:18px;transition:transform .18s,background .18s,color .18s}
+.welcome-view .wcard:hover::after{transform:translate(3px,-3px);background:var(--accent);color:var(--accent-ink)}
+.welcome-view .wcard .wt{margin-bottom:4px}
+.welcome-view .wcard>span:not(.wt):not(.go){max-width:31ch}
+.welcome-view .wcard .go{margin-top:auto;padding-right:46px}
+.welcome-note{border-top:1px solid var(--line);box-shadow:0 18px 50px rgba(45,20,28,.06)}
+.drop.big{transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.drop.big:hover,.drop.over{transform:translateY(-2px);box-shadow:0 14px 34px rgba(124,0,48,.10)}
+.qcard{box-shadow:0 8px 24px rgba(45,20,28,.06)}
+.qcard:hover{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+.qfoot .btn.primary,.wcard .go,.btn.primary{box-shadow:0 6px 16px rgba(124,0,48,.10)}
+.top{box-shadow:0 1px 0 rgba(124,0,48,.04)}
+.btn:not(:disabled):active{transform:translateY(1px)}
+.seg button,.tb,.chip,.x,.linkbtn{transition:background .15s,color .15s,border-color .15s,transform .15s}
+.wchoices .wic,.welcome-view .wt .ic{filter:drop-shadow(0 5px 8px rgba(124,0,48,.12))}
+@media (max-width:640px){
+  .welcome-view{margin-top:12px}
+  .welcome-view .wchoices{padding:0 20px}
+  .welcome-view .wcard{min-height:0;padding:22px 0}
+  .welcome-view .wcard+.wcard{padding-left:0}
+  .welcome-view .wcard::after{right:0;bottom:22px}
+  .welcome-view .wcard .go{padding-right:44px}
+  .whero::after{display:none}
+  .welcome-view .lead{font-size:15px}
+  .welcome-note{padding:16px 20px 20px}
+}
+@media (prefers-reduced-motion:reduce){.welcome-view,.welcome-view .wmark{animation:none}}
+
+/* ---- modern application shell ----
+   A final visual layer keeps the document itself untouched while making
+   every tool screen feel more cohesive and intentionally designed. */
+:root{
+  --bg:#f7f5f4;
+  --surface:#ffffff;
+  --surface2:#f1efed;
+  --ink:#211a1c;
+  --muted:#736a6d;
+  --line:#ddd8d6;
+  --accent:#8b0d3a;
+  --accent-ink:#ffffff;
+  --accent-soft:#f6eaf0;
+  --hl:#8b0d3a;
+  --hl-soft:#f7edf1;
+  --hl-ink:#75112f;
+  --desk:#eeeae8;
+  --shadow-sm:0 1px 2px rgba(35,24,28,.06),0 6px 18px rgba(35,24,28,.055);
+  --shadow-md:0 16px 44px rgba(35,24,28,.12);
+  --shadow-lg:0 24px 70px rgba(35,24,28,.18);
+  --f-body:"IBM Plex Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"Cormorant Garamond","Source Serif 4",Georgia,serif;
+}
+body{
+  background:
+    radial-gradient(circle at 92% 8%,rgba(139,13,58,.045),transparent 18rem),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));
+}
+.top{
+  min-height:62px;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(91,69,77,.14);
+  box-shadow:0 1px 10px rgba(40,28,32,.04);
+}
+.topr #projName{font-size:12.5px}
+.brand{font-size:22px!important}
+.brand .mk{
+  width:34px;
+  height:34px;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,#a21a4b,#76052f);
+  box-shadow:0 7px 16px rgba(139,13,58,.18);
+}
+#stepper button{height:62px;padding-inline:12px;border-radius:0!important}
+#stepper .n{font-size:12px;color:var(--muted)}
+#stepper .cur button{border-bottom:3px solid var(--accent);box-shadow:none}
+#stepper .cur .n{color:var(--accent)}
+.btn{
+  min-height:36px;
+  border-radius:8px!important;
+  border-color:#d9d3d1;
+  box-shadow:0 1px 2px rgba(35,24,28,.04);
+  transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;
+}
+.btn.primary{
+  background:linear-gradient(145deg,#9a1645,#7e0b36);
+  border-color:#7e0b36;
+  box-shadow:0 7px 18px rgba(139,13,58,.16);
+}
+.btn.primary:hover:not(:disabled){background:#8b0d3a;border-color:#8b0d3a;transform:translateY(-1px)}
+.btn:hover:not(:disabled){border-color:#b7aaaF;background:#fbfaf9;box-shadow:0 4px 12px rgba(35,24,28,.08)}
+.btn.primary:hover:not(:disabled){box-shadow:0 9px 22px rgba(139,13,58,.22)}
+.btn.danger{background:#fff7f6}
+input[type=text],input[type=number],input[type=url],input[type=email],input[type=tel],input[type=date],input[type=time],select,textarea{
+  min-height:40px;
+  border-radius:8px!important;
+  border-color:#d8d2d0;
+  background:#fff;
+  box-shadow:inset 0 1px 2px rgba(35,24,28,.025);
+  transition:border-color .16s,box-shadow .16s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent);
+  outline:0;
+  box-shadow:0 0 0 3px rgba(139,13,58,.10);
+}
+
+/* Welcome */
+body.welcome{
+  background:
+    radial-gradient(circle at 12% 88%,rgba(139,13,58,.06),transparent 26rem),
+    radial-gradient(circle at 90% 12%,rgba(139,13,58,.035),transparent 22rem),
+    #f7f5f4;
+}
+body.welcome .top{background:rgba(247,245,244,.92)}
+body.welcome .brand{color:#7d1237}
+.welcome-view{max-width:960px;margin:44px auto 0}
+.whero{
+  --hb:#7d1237;
+  min-height:350px;
+  padding:52px 58px 48px;
+  border-radius:18px 18px 0 0!important;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.035),transparent 38%),
+    radial-gradient(circle at 82% 44%,rgba(255,255,255,.10),transparent 16rem),
+    linear-gradient(145deg,#8d1643,#68102d);
+  box-shadow:var(--shadow-lg);
+}
+.whero::before{
+  content:"";
+  position:absolute;
+  right:-60px;
+  top:-80px;
+  width:310px;
+  height:310px;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:50%!important;
+  box-shadow:0 0 0 38px rgba(255,255,255,.025),0 0 0 76px rgba(255,255,255,.018);
+}
+.whero::after{display:none}
+.welcome-view .wmark{width:58px;height:58px;margin-bottom:24px;opacity:.95}
+.welcome-view h1{
+  max-width:720px;
+  font-size:clamp(38px,5.8vw,64px);
+  line-height:1.02;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.welcome-view .lead{max-width:610px;font-size:17px;line-height:1.65}
+.welcome-view .wchoices{
+  padding:0;
+  gap:0;
+  background:#fff;
+  border:1px solid #e3dedc;
+  border-top:0;
+  border-radius:0 0 18px 18px!important;
+  box-shadow:var(--shadow-md);
+  overflow:hidden;
+}
+.welcome-view .wcard{
+  min-height:220px;
+  padding:28px 34px 26px;
+  background:#fff;
+  border:0;
+  transition:background .18s,transform .18s;
+}
+.welcome-view .wcard+.wcard{border-left:1px solid #e6e1df}
+.welcome-view .wcard:hover:not(:disabled){background:#fbf7f9;transform:none}
+.welcome-view .wcard::after{
+  right:34px;
+  bottom:26px;
+  width:38px;
+  height:38px;
+  border-radius:50%!important;
+  border-color:#e2dada;
+  background:#fff;
+  box-shadow:0 5px 14px rgba(66,31,44,.08);
+}
+.welcome-view .wcard:hover::after{background:var(--accent);border-color:var(--accent)}
+.welcome-view .wt strong{font-size:24px}
+.welcome-view .wcard>span:not(.wt):not(.go){max-width:35ch;color:#71676a}
+.welcome-note{
+  width:fit-content;
+  margin:18px auto 0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center;
+  color:#81777a!important;
+}
+
+/* Workspace surfaces */
+.tpl{padding-top:14px}
+.tplmain,.anscols{gap:16px}
+.tbar{
+  border-radius:10px!important;
+  border-color:#ddd7d5;
+  background:rgba(255,255,255,.96);
+  box-shadow:var(--shadow-sm);
+  padding:6px 8px;
+}
+.tb{border-radius:7px!important}
+.tb:hover{background:var(--accent-soft);color:var(--accent)}
+.seg{border-radius:8px!important;box-shadow:0 1px 4px rgba(35,24,28,.04)}
+.seg button{min-height:34px}
+.seg button.on{background:var(--accent)}
+.vp,.livepane,.insp{
+  border-radius:12px!important;
+  border-color:#ddd7d5;
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.vp{background:#ebe7e5}
+.vpscroll{padding:18px}
+.insp,.livepane{background:#fff}
+.summary,.livehead{background:#faf8f7}
+.summary h2,.livehead b{font-family:var(--f-head);font-size:17px}
+.stats div{border-radius:7px!important}
+.fl li{border-radius:8px!important;overflow:hidden}
+.fl li.open{box-shadow:0 0 0 2px rgba(139,13,58,.10)}
+.qcard{
+  border-radius:12px!important;
+  border-color:#ddd7d5;
+  box-shadow:0 2px 10px rgba(35,24,28,.045);
+  padding:20px 22px;
+}
+.qcard.qhead{border-top:0;position:relative;overflow:hidden}
+.qcard.qhead::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--accent),#d49aac)}
+.qcard.bad{border-color:#d65a50;box-shadow:0 0 0 3px rgba(179,38,30,.08)}
+.qlabel{font-size:15px}
+.qctl input,.qctl textarea,.qctl select{border-radius:8px!important}
+.chip{border-radius:999px!important;padding:5px 12px}
+.opt{border-radius:8px!important;padding:9px 8px}
+.opt:hover{background:#f7f3f4}
+.qfoot{border-radius:10px 10px 0 0!important}
+.modal{background:rgba(32,20,24,.58);backdrop-filter:blur(7px)}
+.modalbox{
+  border-radius:16px!important;
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:var(--shadow-lg);
+}
+.mhead{background:#faf8f7}
+.bsteps button.cur{border-bottom:3px solid var(--accent)}
+.bmain,.bgridwrap,.bprev{background:#fff}
+.bin{border-radius:8px!important}
+.bin.on{box-shadow:0 0 0 2px rgba(139,13,58,.13)}
+.bgridcol,.bright{background:#f1efed}
+.sgrid th,.sgrid td{height:32px}
+.bdata,.bpick,.bexp{background:#fff}
+.bhint{border-left:4px solid var(--accent)}
+#toast{border-radius:9px!important;box-shadow:var(--shadow-md)}
+
+@media (max-width:900px){
+  .top{padding-block:6px;gap:8px}
+  #stepper button{height:48px;padding-inline:8px}
+  .welcome-view{margin:20px auto 0;padding-inline:14px}
+  .whero{min-height:320px;padding:38px 34px}
+  .welcome-view .wchoices{border-radius:0 0 14px 14px!important}
+  .tplmain{gap:12px}
+  .vpscroll{padding:12px}
+}
+@media (max-width:640px){
+  body{padding-inline:10px}
+  .top{margin-inline:-10px;padding-inline:10px}
+  .brand{font-size:18px!important}
+  .brand .mk{width:30px;height:30px;border-radius:8px!important}
+  #stepper button{height:44px}
+  #stepper button .t{display:none}
+  .topr{gap:5px}
+  .topr .btn{padding-inline:8px;font-size:12px}
+  .welcome-view{padding:0;margin-top:12px}
+  .whero{min-height:290px;padding:34px 24px 36px;border-radius:14px 14px 0 0!important}
+  .welcome-view .wmark{width:48px;height:48px;margin-bottom:20px}
+  .welcome-view h1{font-size:38px}
+  .welcome-view .lead{font-size:15.5px}
+  .welcome-view .wchoices{grid-template-columns:1fr;border-radius:0 0 14px 14px!important}
+  .welcome-view .wcard+.wcard{border-left:0;border-top:1px solid #e6e1df}
+  .welcome-view .wcard{min-height:190px;padding:24px 24px}
+  .welcome-view .wcard::after{right:24px;bottom:22px}
+  .welcome-note{display:none}
+  .qcard{padding:16px}
+  .vpscroll{padding:8px}
+  .modalbox{border-radius:12px!important}
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#171214;
+    --surface:#21191c;
+    --surface2:#2d2226;
+    --ink:#f3edef;
+    --muted:#bdaeb3;
+    --line:#403238;
+    --accent:#e7a0b8;
+    --accent-ink:#37101f;
+    --accent-soft:#38212a;
+    --hl-soft:#38212a;
+    --hl-ink:#f3bacb;
+    --desk:#130d0f;
+  }
+  body.welcome{background:radial-gradient(circle at 90% 10%,rgba(231,160,184,.06),transparent 22rem),#171214}
+  body.welcome .top,.top{background:rgba(33,25,28,.94)}
+  .welcome-view .wchoices,.welcome-view .wcard,.inp,.qcard,.modalbox,.tbar,.vp,.livepane,.insp,.bdata,.bpick,.bexp{background:var(--surface)}
+  .welcome-view .wcard+.wcard{border-left-color:var(--line)}
+  .welcome-view .wcard:hover:not(:disabled){background:var(--surface2)}
+  input[type=text],input[type=number],input[type=url],input[type=email],input[type=tel],input[type=date],input[type=time],select,textarea{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .mhead,.summary,.livehead{background:var(--surface2)}
+  .vp,.bgridcol,.bright{background:var(--desk)}
+}
+
+/* Welcome-page finish */
+body.welcome .top{
+  box-shadow:none;
+  border-bottom:1px solid rgba(125,18,55,.10);
+}
+.welcome-view{
+  max-width:1080px;
+  margin-top:clamp(22px,4.5vh,48px);
+}
+.whero{
+  min-height:315px;
+  padding:46px 56px 42px;
+  border-radius:18px 18px 0 0!important;
+  box-shadow:0 22px 64px rgba(92,20,43,.16);
+}
+.welcome-view .wmark{
+  width:52px;
+  height:52px;
+  margin-bottom:18px;
+  padding:11px;
+  border:1px solid rgba(255,255,255,.34);
+  border-radius:12px!important;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(8px);
+}
+.welcome-view .eyebrow{
+  font-family:var(--f-body);
+  font-size:11px!important;
+  letter-spacing:.14em!important;
+  text-transform:uppercase;
+  margin-bottom:8px!important;
+}
+.welcome-view h1{
+  font-size:clamp(42px,5.2vw,62px);
+  max-width:760px;
+}
+.welcome-view .lead{
+  max-width:620px;
+  margin-top:12px;
+  color:rgba(255,255,255,.82);
+}
+.welcome-view .wchoices{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border:1px solid rgba(125,18,55,.12);
+  border-top:0;
+  border-radius:0 0 18px 18px!important;
+  overflow:hidden;
+}
+.welcome-view .wcard{
+  min-height:194px;
+  padding:26px 34px 24px;
+  border:0;
+  background:var(--surface);
+  isolation:isolate;
+}
+.welcome-view .wcard+.wcard{
+  border-left:1px solid var(--line);
+  padding-left:34px;
+}
+.welcome-view .wcard::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(135deg,rgba(139,13,58,.025),transparent 55%);
+  opacity:0;
+  transition:opacity .18s;
+}
+.welcome-view .wcard:hover:not(:disabled){background:var(--surface)}
+.welcome-view .wcard:hover::before{opacity:1}
+.welcome-view .wt{
+  gap:9px;
+  color:var(--accent);
+}
+.welcome-view .wt .ic{
+  width:18px;
+  height:18px;
+  filter:none;
+}
+.welcome-view .wt strong{
+  font-family:var(--f-head);
+  font-size:24px;
+  color:var(--ink);
+}
+.welcome-view .wcard>span:not(.wt):not(.go){
+  max-width:38ch;
+  min-height:48px;
+  color:var(--muted);
+  line-height:1.55;
+}
+.welcome-view .wcard .go{
+  color:var(--accent);
+  font-size:13.5px;
+}
+.welcome-view .wcard::after{
+  width:36px;
+  height:36px;
+  right:34px;
+  bottom:24px;
+  border-radius:50%!important;
+  font-size:16px;
+}
+.welcome-note{
+  font-size:12.5px;
+  opacity:.82;
+}
+
+@media (max-width:640px){
+  .welcome-view{max-width:none;margin:10px auto 0}
+  .whero{
+    min-height:260px;
+    padding:30px 24px 34px;
+  }
+  .welcome-view .wmark{
+    width:46px;
+    height:46px;
+    margin-bottom:16px;
+  }
+  .welcome-view h1{font-size:38px;line-height:1.04}
+  .welcome-view .lead{font-size:15px;line-height:1.55}
+  .welcome-view .wchoices{grid-template-columns:1fr}
+  .welcome-view .wcard{min-height:176px;padding:22px 24px}
+  .welcome-view .wcard+.wcard{
+    border-left:0;
+    border-top:1px solid var(--line);
+    padding-left:24px;
+  }
+  .welcome-view .wcard::after{right:24px;bottom:20px}
+  .welcome-view .wcard>span:not(.wt):not(.go){max-width:31ch}
+}
 
 </style>
 <header class="top"><button type="button" class="brand" data-cmd="welcome" title="Back to the start"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true"><path d="M8 6V3h13v14h-5"/><rect x="3" y="6" width="13" height="15"/><path d="M6 11h7M6 14h7M6 17h4"/></svg></span>FormWright</button><ol id="stepper" aria-label="Progress"></ol><div class="topr"><span id="projName"></span><button type="button" class="btn sm" id="openBtn">Open project</button><button type="button" class="btn sm" id="saveBtn" disabled>Save project (.zip)</button><input type="file" id="openZip" accept=".zip" hidden></div></header>
@@ -2379,7 +2841,17 @@ const SigPad = {
 };
 
 /* ---------- saving, ZIP packages, PDF, Word, HTML ---------- */
+/* inside the Android app: write the file to the cache, then open the phone's Save / Share sheet */
+async function nativeSave(name, blob) {
+  const C = window.Capacitor; if (!(C && C.isNativePlatform && C.isNativePlatform())) return null;
+  const call = (p, m, o) => (C.nativePromise ? C.nativePromise(p, m, o) : C.Plugins[p][m](o));
+  const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+  const w = await call('Filesystem', 'writeFile', { path: name, data, directory: 'CACHE' });
+  await call('Share', 'share', { title: name, url: w.uri, dialogTitle: 'Save or send ' + name });
+  return true;
+}
 async function saveFile(name, blob) {
+  try { if (await nativeSave(name, blob)) { toast('Ready: ' + name); return true; } } catch (e) { if (!/cancel/i.test(String(e && e.message))) { toast('Could not save the file: ' + ((e && e.message) || e), 'error'); } return false; }
   try {
     const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
     if (dl) { await dl.save({ filename: name, data: blob }); toast('Saved ' + name); return true; }
@@ -2683,7 +3155,7 @@ const App = {
     if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ } }
     let canEdit = true; try { const u = await claude.use('user'); if (u) canEdit = !!((await u.isOwner()) || (await u.canEdit())); } catch (e) { canEdit = true; }
     const h = new Date().getHours(); const hi = h < 5 ? 'Hi' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-    this.stage.innerHTML = `<section class="welcome-view"><div class="whero"><svg class="wmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="miter" aria-hidden="true"><path d="M8 6V3h13v14h-5"/><rect x="3" y="6" width="13" height="15"/><path d="M6 11h7M6 14h7M6 17h4"/></svg><h1>${hi}, welcome.</h1><p class="lead">Turn a Word or PDF form into one that is easy to fill in. Then share it, or answer a form someone shared with you.</p></div><div class="wchoices"><button type="button" class="wcard" data-cmd="w-edit" ${canEdit ? '' : 'disabled'}><span class="wt">${ic('field', 20)}<strong>Edit a form</strong></span><span>Upload a Word or PDF form, correct the template, choose what people fill in, and share a link.</span>${canEdit ? '<span class="go">Start editing</span>' : '<em>Only the owner of this page can edit forms.</em>'}</button><button type="button" class="wcard" data-cmd="w-answer"><span class="wt">${ic('file', 20)}<strong>Just answer a form</strong></span><span>Open a form shared with you, type your answers, and download your finished copy.</span><span class="go">Open a form</span></button></div><p class="micro welcome-note">Forms you edit stay in this browser until you choose to share them.</p></section>`;
+    this.stage.innerHTML = `<section class="welcome-view"><div class="whero"><svg class="wmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="miter" aria-hidden="true"><path d="M8 6V3h13v14h-5"/><rect x="3" y="6" width="13" height="15"/><path d="M6 11h7M6 14h7M6 17h4"/></svg><p class="eyebrow" style="display:block;color:rgba(255,255,255,.72);margin:0 0 10px">A simpler way to complete forms</p><h1>${hi}, welcome.</h1><p class="lead">Turn a Word or PDF form into one that is easy to fill in. Then share it, or answer a form someone shared with you.</p></div><div class="wchoices"><button type="button" class="wcard" data-cmd="w-edit" ${canEdit ? '' : 'disabled'}><span class="wt">${ic('field', 20)}<strong>Edit a form</strong></span><span>Upload a Word or PDF form, correct the template, choose what people fill in, and share a link.</span>${canEdit ? '<span class="go">Start editing</span>' : '<em>Only the owner of this page can edit forms.</em>'}</button><button type="button" class="wcard" data-cmd="w-answer"><span class="wt">${ic('file', 20)}<strong>Just answer a form</strong></span><span>Open a form shared with you, type your answers, and download your finished copy.</span><span class="go">Open a form</span></button></div><p class="micro welcome-note">Forms you edit stay in this browser until you choose to share them.</p></section>`;
   },
   async viewFillHome() {
     this.S.step = 'home'; this.S.proj = null; this.setStepper('home'); let owner = false;
@@ -3417,6 +3889,5 @@ const Batch = {
 
 window.App=App; App.init();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
 </body>
 </html>
